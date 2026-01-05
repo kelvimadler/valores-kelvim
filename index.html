@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tabela de Preços 2026 - Kelvim Adler</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent: #38bdf8; /* Azul claro Next.js/React */
+            --accent-glow: rgba(56, 189, 248, 0.5);
+            --success: #4ade80; /* Verde Dinheiro */
+            --warning: #fbbf24; /* Amarelo Aviso */
+            --border: #334155;
+            /* Cores do Glitch */
+            --glitch-cyan: #00fff9;
+            --glitch-magenta: #ff00c1;
+            
+            /* Brands */
+            --hostinger: #673de6;
+            --registrobr: #96bd28;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 2rem 1rem;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(56, 189, 248, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(129, 140, 248, 0.05) 0%, transparent 20%);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 4rem;
+            position: relative;
+        }
+
+        /* --- INÍCIO DA ANIMAÇÃO DA LOGO --- */
+        .tech-logo-container {
+            position: relative;
+            display: inline-block;
+            padding: 10px;
+        }
+
+        .tech-logo {
+            font-size: 3.5rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            position: relative;
+            color: var(--text-primary);
+            letter-spacing: 4px;
+            background: linear-gradient(135deg, var(--accent) 0%, #818cf8 50%, var(--glitch-magenta) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            z-index: 2;
+        }
+
+        .tech-logo::before,
+        .tech-logo::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-color);
+            opacity: 0.7;
+        }
+
+        .tech-logo::before {
+            z-index: -1;
+            text-shadow: -3px 0 var(--glitch-cyan);
+            animation: glitch-anim-1 3s infinite linear alternate-reverse;
+        }
+
+        .tech-logo::after {
+            z-index: -2;
+            text-shadow: 3px 0 var(--glitch-magenta);
+            animation: glitch-anim-2 2.5s infinite linear alternate-reverse;
+        }
+
+        @keyframes glitch-anim-1 {
+            0% { clip-path: inset(20% 0 80% 0); transform: translate(-2px, -2px); }
+            10% { clip-path: inset(60% 0 10% 0); transform: translate(2px, 2px); }
+            20% { clip-path: inset(10% 0 50% 0); transform: translate(-1px, 1px); }
+            30% { clip-path: inset(80% 0 5% 0); transform: translate(1px, -1px); }
+            40% { clip-path: inset(0% 0 100% 0); transform: translate(0, 0); }
+            100% { clip-path: inset(0% 0 100% 0); transform: translate(0, 0); }
+        }
+
+        @keyframes glitch-anim-2 {
+            0% { clip-path: inset(10% 0 60% 0); transform: translate(2px, 1px); }
+            15% { clip-path: inset(40% 0 20% 0); transform: translate(-2px, -1px); }
+            25% { clip-path: inset(75% 0 5% 0); transform: translate(1px, 2px); }
+            35% { clip-path: inset(5% 0 85% 0); transform: translate(-1px, -2px); }
+            45% { clip-path: inset(0% 0 100% 0); transform: translate(0, 0); }
+            100% { clip-path: inset(0% 0 100% 0); transform: translate(0, 0); }
+        }
+
+        .subtitle {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            margin-top: 1rem;
+            font-family: 'Courier New', Courier, monospace;
+            border-right: 2px solid var(--accent);
+            white-space: nowrap;
+            overflow: hidden;
+            animation: typing 3.5s steps(40, end), blink-caret .75s step-end infinite;
+            display: inline-block;
+            max-width: 100%;
+        }
+
+        @keyframes typing { from { width: 0 } to { width: 100% } }
+        @keyframes blink-caret { from, to { border-color: transparent } 50% { border-color: var(--accent); } }
+        /* --- FIM DA ANIMAÇÃO DA LOGO --- */
+
+        .container {
+            width: 100%;
+            max-width: 1000px;
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+            border: 1px solid var(--border);
+            backdrop-filter: blur(10px);
+            margin-bottom: 2rem;
+        }
+
+        /* Tabela */
+        .price-table { width: 100%; border-collapse: collapse; }
+        .price-table th, .price-table td { padding: 1.8rem; text-align: left; border-bottom: 1px solid var(--border); }
+        .price-table th { background-color: rgba(15, 23, 42, 0.5); color: var(--text-secondary); font-weight: 700; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 1.2px; }
+        .price-table tr:last-child td { border-bottom: none; }
+        .price-table tr { transition: background-color 0.3s ease; }
+        .price-table tr:hover { background-color: rgba(56, 189, 248, 0.03); }
+        .service-name { font-size: 1.2rem; font-weight: 700; color: var(--text-primary); margin-bottom: 10px; }
+        .tech-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+        .tag { font-size: 0.75rem; padding: 4px 10px; border-radius: 20px; font-weight: 600; background-color: rgba(56, 189, 248, 0.08); color: var(--accent); border: 1px solid rgba(56, 189, 248, 0.2); transition: all 0.3s ease; }
+        tr:hover .tag { box-shadow: 0 0 10px var(--accent-glow); border-color: var(--accent); }
+        .price-value { font-size: 1.4rem; font-weight: 800; color: var(--text-primary); }
+        .commission-box { background: linear-gradient(135deg, rgba(74, 222, 128, 0.1), rgba(74, 222, 128, 0.05)); color: var(--success); padding: 12px 16px; border-radius: 10px; display: inline-block; font-weight: 800; font-size: 1.1rem; border: 1px solid rgba(74, 222, 128, 0.2); box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .commission-label { display: block; font-size: 0.75rem; color: var(--text-secondary); margin-bottom: 4px; font-weight: 600; text-transform: uppercase; }
+
+        /* --- NOVAS SEÇÕES: AVISO E INFRAESTRUTURA --- */
+        
+        /* Box de Aviso */
+        .disclaimer-box {
+            width: 100%;
+            max-width: 1000px;
+            background-color: rgba(251, 191, 36, 0.1);
+            border: 1px solid rgba(251, 191, 36, 0.3);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 3rem;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .disclaimer-icon {
+            font-size: 1.5rem;
+            color: var(--warning);
+        }
+
+        .disclaimer-text {
+            color: #e2e8f0;
+            font-size: 0.95rem;
+        }
+
+        .disclaimer-text strong {
+            color: var(--warning);
+        }
+
+        /* Seção de Recomendação */
+        .infra-section {
+            width: 100%;
+            max-width: 1000px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            font-weight: 300;
+        }
+
+        .rec-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .rec-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 2rem;
+            border-radius: 16px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .rec-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .rec-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .rec-card p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.5;
+        }
+
+        .brand-hostinger { color: var(--hostinger); }
+        .brand-registro { color: var(--registrobr); }
+
+        .rec-badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        .badge-hostinger { background: rgba(103, 61, 230, 0.15); color: #a78bfa; border: 1px solid rgba(103, 61, 230, 0.3); }
+        .badge-registro { background: rgba(150, 189, 40, 0.15); color: #bef264; border: 1px solid rgba(150, 189, 40, 0.3); }
+
+        /* Botão simulado */
+        .rec-btn {
+            display: inline-block;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+
+        .btn-hostinger { background-color: var(--hostinger); color: white; box-shadow: 0 0 15px rgba(103, 61, 230, 0.4); }
+        .btn-hostinger:hover { background-color: #5532c2; }
+
+        .btn-registro { background-color: transparent; border: 1px solid var(--registrobr); color: var(--registrobr); }
+        .btn-registro:hover { background-color: rgba(150, 189, 40, 0.1); }
+
+        footer { margin-top: 4rem; text-align: center; color: var(--text-secondary); font-size: 0.9rem; }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .tech-logo { font-size: 2.5rem; letter-spacing: 2px; }
+            .subtitle { font-size: 0.9rem; white-space: normal; border-right: none; animation: none; }
+            .price-table thead { display: none; }
+            .price-table tr { display: block; border-bottom: 2px solid var(--border); padding: 1.5rem; background-color: rgba(255,255,255,0.01); margin-bottom: 1rem; border-radius: 12px; }
+            .price-table td { display: block; padding: 0.8rem 0; border: none; text-align: right; }
+            .price-table td::before { content: attr(data-label); float: left; font-weight: 700; color: var(--text-secondary); text-transform: uppercase; font-size: 0.85rem; margin-top: 5px; }
+            .service-name { text-align: left; font-size: 1.4rem; color: var(--accent); }
+            .tech-tags { justify-content: flex-start; margin-top: 10px; }
+            .commission-box { width: 100%; text-align: center; margin-top: 10px; }
+            
+            /* Ajuste grid infraestrutura */
+            .rec-grid { grid-template-columns: 1fr; }
+            .disclaimer-box { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="tech-logo-container">
+            <h1 class="tech-logo" data-text="Kelvim Adler">Kelvim Adler</h1>
+        </div>
+        <br>
+        <p class="subtitle">> Desenvolvimento Web Full Stack • Tabela 2026_</p>
+    </header>
+
+    <div class="container">
+        <table class="price-table">
+            <thead>
+                <tr>
+                    <th style="width: 45%;">Serviço & Stack</th>
+                    <th style="width: 25%;">Investimento</th>
+                    <th style="width: 30%;">Sua Comissão (20%)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td data-label="Serviço">
+                        <div class="service-name">Landing Page (Página Única)</div>
+                        <div class="tech-tags">
+                            <span class="tag">HTML5/JS</span>
+                            <span class="tag">Performance</span>
+                            <span class="tag">Alta Conversão</span>
+                        </div>
+                    </td>
+                    <td data-label="Investimento">
+                        <div class="price-value">R$ 1.200,00</div>
+                    </td>
+                    <td data-label="Comissão">
+                        <div class="commission-box">
+                            <span class="commission-label">Você recebe:</span>
+                            R$ 240,00
+                        </div>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td data-label="Serviço">
+                        <div class="service-name">Site Institucional (5 páginas)</div>
+                        <div class="tech-tags">
+                            <span class="tag">WordPress</span>
+                            <span class="tag">PHP</span>
+                            <span class="tag">Painel Admin</span>
+                        </div>
+                    </td>
+                    <td data-label="Investimento">
+                        <div class="price-value">R$ 1.900,00</div>
+                    </td>
+                    <td data-label="Comissão">
+                        <div class="commission-box">
+                            <span class="commission-label">Você recebe:</span>
+                            R$ 380,00
+                        </div>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td data-label="Serviço">
+                        <div class="service-name">Site Institucional (Até 10 páginas)</div>
+                        <div class="tech-tags">
+                            <span class="tag">Next.js (React)</span>
+                            <span class="tag">Node.js</span>
+                            <span class="tag">SEO Avançado</span>
+                        </div>
+                    </td>
+                    <td data-label="Investimento">
+                        <div class="price-value">R$ 2.300,00</div>
+                    </td>
+                    <td data-label="Comissão">
+                        <div class="commission-box">
+                            <span class="commission-label">Você recebe:</span>
+                            R$ 460,00
+                        </div>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td data-label="Serviço">
+                        <div class="service-name">Loja Virtual (Até 20 produtos)</div>
+                        <div class="tech-tags">
+                            <span class="tag">WooCommerce</span>
+                            <span class="tag">Segurança SSL</span>
+                            <span class="tag">Gateways Pagto.</span>
+                        </div>
+                    </td>
+                    <td data-label="Investimento">
+                        <div class="price-value">R$ 5.000,00</div>
+                    </td>
+                    <td data-label="Comissão">
+                        <div class="commission-box">
+                            <span class="commission-label">Você recebe:</span>
+                            R$ 1.000,00
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="disclaimer-box">
+        <div class="disclaimer-icon">⚠️</div>
+        <div class="disclaimer-text">
+            <strong>Importante:</strong> Os valores acima referem-se exclusivamente ao <strong>desenvolvimento e código</strong>. 
+            A contratação do <strong>Domínio</strong> (nome do site) e <strong>Hospedagem</strong> (servidor) são custos externos de responsabilidade do cliente, mas ofereço consultoria completa na contratação.
+        </div>
+    </div>
+
+    <div class="infra-section">
+        <h2 class="section-title">Infraestrutura Recomendada</h2>
+        
+        <div class="rec-grid">
+            <div class="rec-card">
+                <span class="rec-badge badge-hostinger">Hospedagem Recomendada</span>
+                <h3 class="brand-hostinger">Hostinger 🚀</h3>
+                <p>Melhor custo-benefício do mercado atual. Servidores rápidos (LiteSpeed), suporte 24/7 e SSL Grátis.</p>
+                <a href="https://www.hostinger.com/br/hospedagem-de-sites" class="rec-btn btn-hostinger">Ver Planos Hostinger</a>
+            </div>
+
+            <div class="rec-card">
+                <span class="rec-badge badge-registro">Domínio Oficial</span>
+                <h3 class="brand-registro">Registro.br 🇧🇷</h3>
+                <p>Órgão oficial brasileiro. Sem intermediários, você paga o preço mais justo pelo seu domínio .com.br.</p>
+                <a href="https://registro.br" target="_blank" class="rec-btn btn-registro">Acessar Registro.br</a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 Kelvim Adler | Full Stack Developer</p>
+        <p style="margin-top: 8px; opacity: 0.5; font-size: 0.8rem; font-family: 'Courier New', monospace;">*Valores base. Projetos complexos requerem orçamento personalizado.</p>
+    </footer>
+
+</body>
+</html>
